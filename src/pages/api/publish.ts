@@ -12,7 +12,6 @@ function json(data: unknown, status = 200): Response {
 	})
 }
 
-
 async function isChromeRunning(): Promise<boolean> {
 	const command = (import.meta.env.CHROME_PROCESS as string | undefined)?.trim()
 	if (!command) return false
@@ -46,7 +45,6 @@ export const POST: APIRoute = async () => {
 		return json({ error: 'CHROME_BOOKMARKS_PATH is not configured' }, 400)
 	}
 
-
 	const closed = await waitForChromeToClose()
 	if (!closed) {
 		return json({ error: 'Chrome is still running' }, 409)
@@ -55,10 +53,22 @@ export const POST: APIRoute = async () => {
 	let existing: unknown = null
 	let count = 0
 
+	console.log(`Publishing to ${chromeBookmarksPath}...`)
+
 	try {
 		const backupPath = path.join(path.dirname(chromeBookmarksPath), 'Bookmarks.bak')
 		if (fs.existsSync(backupPath)) {
 			fs.rmSync(backupPath)
+		}
+
+		const encryptedPath = path.join(path.dirname(chromeBookmarksPath), 'EncryptedBookmarks2')
+		if (fs.existsSync(encryptedPath)) {
+			fs.rmSync(encryptedPath)
+		}
+
+		const encryptedBackupPath = path.join(path.dirname(chromeBookmarksPath), 'EncryptedBookmarks2.bak')
+		if (fs.existsSync(encryptedBackupPath)) {
+			fs.rmSync(encryptedBackupPath)
 		}
 
 		if (fs.existsSync(chromeBookmarksPath)) {
