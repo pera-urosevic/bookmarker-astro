@@ -23,7 +23,6 @@
 		"astro": "^7.3.5",
 		"icojs": "^1.0.1",
 		"node-html-parser": "^9.0.4",
-		"ollama": "^0.6.4",
 		"postgres": "^3.4.9",
 		"react": "^19.3.0",
 		"react-dom": "^19.3.0",

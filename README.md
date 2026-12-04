@@ -1,6 +1,6 @@
 # Bookmarker
 
-A small self-hosted bookmarks manager built with Astro, React and PostgreSQL. It suggests tags and notes with Ollama and ranks bookmarks by how often you open them.
+A small self-hosted bookmarks manager built with Astro, React and PostgreSQL. It suggests tags and notes through an OpenAI-compatible chat completions API and ranks bookmarks by how often you open them.
 
 ## Setup
 
@@ -13,7 +13,7 @@ pnpm db:migrate
 pnpm dev
 ```
 
-`OLLAMA_MODEL` is optional (defaults to `qwen3.5:9b`).
+Set `OPENAI_BASE_URL` to the base URL of an OpenAI-compatible server (for example `http://localhost:8080/v1`). `OPENAI_API_KEY` is sent as a bearer token when set. The model is configured in `src/lib/openai-suggest.ts`.
 
 ## Scripts
 

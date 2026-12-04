@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { suggestBookmark } from '../../lib/ollama-suggest'
+import { suggestBookmark } from '../../lib/openai-suggest'
 
 function json(data: unknown, status = 200): Response {
 	return new Response(JSON.stringify(data), {
@@ -18,7 +18,7 @@ export const POST: APIRoute = async ({ request }) => {
 		const title = typeof body.title === 'string' ? body.title : ''
 		return json(await suggestBookmark(body.url, title))
 	} catch (error) {
-		console.error('Ollama suggestion failed:', error)
+		console.error('OpenAI suggestion failed:', error)
 		return json({ error: 'Could not generate suggestions' }, 502)
 	}
 }

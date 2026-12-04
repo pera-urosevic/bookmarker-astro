@@ -1,6 +1,6 @@
 # Bookmarker — High-Level Plan
 
-An Astro-based bookmarks manager with Ollama-powered tagging suggestions and click-based popularity ranking.
+An Astro-based bookmarks manager with OpenAI-compatible API-powered tagging suggestions and click-based popularity ranking.
 
 ## Project Structure
 
@@ -12,7 +12,7 @@ Astro application with server output (`@astrojs/node`, standalone). Pages under 
 - Astro 7 with TypeScript (strict)
 - React 19 via `@astrojs/react` for interactive islands
 - PostgreSQL via the `postgres` (postgres.js) driver
-- `ollama`, `uuid`, and `node-html-parser`
+- `uuid` and `node-html-parser`
 - Tests run with `node --test src/lib/*.test.ts` (112 tests, all passing)
 
 ## Data Model
@@ -31,9 +31,9 @@ All routes, including the HTML import, read and write PostgreSQL. No JSON data f
 
 Each bookmark carries a `clicks` counter, initialized to `0` (existing records were backfilled). `/home` increments it through `POST /api/clicks` (JSON `{ id }`) when the user opens a bookmark with Enter or a plain left-click. The client sends the request with `keepalive` and does not wait for it before navigating; failures are silent. Incrementing clicks never changes `updated_at`. `/home` orders results by clicks descending, then `updated_at` descending. `/` displays the count as a badge next to each title, and `/:id` provides a numeric field for manual edits.
 
-## Ollama Integration
+## OpenAI Integration
 
-Tagging is stateless via `POST /api/suggest`. The endpoint accepts JSON `{ url, title }` and returns `{ tags, notes }`; it does not modify stored bookmarks. Chat uses the installed `ollama` package, reads `OLLAMA_MODEL` (default `qwen3.5:9b`), gives the model a DuckDuckGo Instant Answer `web_search` tool (8s timeout), runs up to five tool rounds, and requests structured JSON output. Suggestions and tags are normalized and lowercased. The "AI" button on the add/edit forms fills only empty tags and notes (nullish or whitespace-only), leaving any user-entered values exactly as typed.
+Tagging is stateless via `POST /api/suggest`. The endpoint accepts JSON `{ url, title }` and returns `{ tags, notes }`; it does not modify stored bookmarks. Chat calls the OpenAI-compatible `/chat/completions` endpoint at `OPENAI_BASE_URL`, sending `OPENAI_API_KEY` as a bearer token when set, gives the model a DuckDuckGo Instant Answer `web_search` tool (8s timeout), runs up to five tool rounds, and requests JSON output. Suggestions and tags are normalized and lowercased. The "AI" button on the add/edit forms fills only empty tags and notes (nullish or whitespace-only), leaving any user-entered values exactly as typed.
 
 ## Routes/Pages
 
