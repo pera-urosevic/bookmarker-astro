@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { suggestBookmark } from '../../lib/openai-suggest'
+import { suggestBookmark } from '../../lib/ai-suggest'
 
 function json(data: unknown, status = 200): Response {
 	return new Response(JSON.stringify(data), {

@@ -13,7 +13,7 @@ pnpm db:migrate
 pnpm dev
 ```
 
-Set `OPENAI_BASE_URL` to the base URL of an OpenAI-compatible server (for example `http://localhost:8080/v1`). `OPENAI_API_KEY` is sent as a bearer token when set. The model is configured in `src/lib/openai-suggest.ts`.
+Set `AI_API_URL` to the base URL of an OpenAI-compatible server (for example `http://localhost:8080/v1`). `AI_API_KEY` is sent as a bearer token when set. The model is configured in `src/lib/openai-suggest.ts`.
 
 ## Scripts
 

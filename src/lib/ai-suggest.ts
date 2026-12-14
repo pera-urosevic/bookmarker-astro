@@ -42,17 +42,17 @@ const WEB_SEARCH_TOOL = {
 }
 
 function apiUrl(): string {
-	return (import.meta.env?.OPENAI_BASE_URL ?? process.env.OPENAI_BASE_URL ?? '').replace(/\/+$/, '')
+	return (import.meta.env?.AI_API_URL ?? process.env.AI_API_URL ?? '').replace(/\/+$/, '')
 }
 
 function apiKey(): string {
-	return import.meta.env?.OPENAI_API_KEY ?? process.env.OPENAI_API_KEY ?? ''
+	return import.meta.env?.AI_API_KEY ?? process.env.AI_API_KEY ?? ''
 }
 
 /** Sends messages to the OpenAI-compatible chat completions endpoint. */
 async function chat(messages: Message[], options: { tools?: boolean; json?: boolean } = {}): Promise<Message> {
 	const baseUrl = apiUrl()
-	if (!baseUrl) throw new Error('OPENAI_BASE_URL is not set')
+	if (!baseUrl) throw new Error('AI_API_URL is not set')
 
 	const headers: Record<string, string> = { 'content-type': 'application/json' }
 	const key = apiKey()

@@ -33,7 +33,7 @@ Each bookmark carries a `clicks` counter, initialized to `0` (existing records w
 
 ## OpenAI Integration
 
-Tagging is stateless via `POST /api/suggest`. The endpoint accepts JSON `{ url, title }` and returns `{ tags, notes }`; it does not modify stored bookmarks. Chat calls the OpenAI-compatible `/chat/completions` endpoint at `OPENAI_BASE_URL`, sending `OPENAI_API_KEY` as a bearer token when set, gives the model a DuckDuckGo Instant Answer `web_search` tool (8s timeout), runs up to five tool rounds, and requests JSON output. Suggestions and tags are normalized and lowercased. The "AI" button on the add/edit forms fills only empty tags and notes (nullish or whitespace-only), leaving any user-entered values exactly as typed.
+Tagging is stateless via `POST /api/suggest`. The endpoint accepts JSON `{ url, title }` and returns `{ tags, notes }`; it does not modify stored bookmarks. Chat calls the OpenAI-compatible `/chat/completions` endpoint at `AI_API_URL`, sending `AI_API_KEY` as a bearer token when set, gives the model a DuckDuckGo Instant Answer `web_search` tool (8s timeout), runs up to five tool rounds, and requests JSON output. Suggestions and tags are normalized and lowercased. The "AI" button on the add/edit forms fills only empty tags and notes (nullish or whitespace-only), leaving any user-entered values exactly as typed.
 
 ## Routes/Pages
 
